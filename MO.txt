@@ -1,0 +1,766 @@
+Voici **une solution complète, propre et structurée** pour tous les points **1 à 25**.
+Je te fournis :
+
+✅ Les classes :
+
+* **UserManager**
+* **Calculator**
+* **AuthValidator**
+* **ListUtils**
+* **OrderService**
+* **User**
+
+✅ Tous les **tests JUnit 5** correspondant exactement aux 25 points demandés.
+
+---
+
+# 🟦 **1) Classe Calculator.kt**
+
+```kotlin
+class Calculator {
+
+    fun add(a: Int, b: Int): Int = a + b
+
+    fun subtract(a: Int, b: Int): Int = a - b
+
+    fun division(a: Int, b: Int): Double {
+        if (b == 0) throw IllegalArgumentException("Division par zéro")
+        return a.toDouble() / b
+    }
+
+    fun calculateDiscount(price: Double, eligible: Boolean): Double {
+        return if (eligible) price * 0.9 else price
+    }
+
+    fun calculateTotalPrice(prices: List<Double>): Double {
+        return prices.sum()
+    }
+}
+```
+
+---
+
+# 🟦 **2) Classe AuthValidator.kt**
+
+```kotlin
+class AuthValidator {
+
+    fun isEmailValid(email: String): Boolean {
+        return email.contains("@") && email.contains(".")
+    }
+
+    fun passwordStrength(password: String): String {
+        return when {
+            password.length >= 8 && password.any { it.isDigit() } -> "strong"
+            else -> "weak"
+        }
+    }
+
+    fun validatePhoneNumber(phone: String): Boolean {
+        return phone.matches(Regex("^\\+?[0-9]{10,13}$"))
+    }
+}
+```
+
+---
+
+# 🟦 **3) Classe ListUtils.kt**
+
+```kotlin
+class ListUtils {
+
+    fun filterEvenNumbers(numbers: List<Int>): List<Int> {
+        return numbers.filter { it % 2 == 0 }
+    }
+
+    fun sortListAscending(list: List<Int>): List<Int> {
+        return list.sorted()
+    }
+
+    fun reverseString(text: String): String {
+        return text.reversed()
+    }
+}
+```
+
+---
+
+# 🟦 **4) Classe User.kt**
+
+```kotlin
+import java.time.LocalDate
+import java.time.Period
+
+data class User(
+    val id: Int,
+    val email: String,
+    val birthDate: LocalDate,
+    val password: String
+) {
+    fun getAge(): Int {
+        if (birthDate.isAfter(LocalDate.now()))
+            throw IllegalArgumentException("Date de naissance future")
+        return Period.between(birthDate, LocalDate.now()).years
+    }
+
+    fun isAdult(): Boolean = getAge() >= 18
+}
+```
+
+---
+
+# 🟦 **5) Classe UserManager.kt**
+
+```kotlin
+class UserManager {
+
+    private val users = mutableMapOf<Int, User>()
+    private var idCounter = 1
+
+    fun saveUser(user: User): Int {
+        val newId = idCounter++
+        users[newId] = user.copy(id = newId)
+        return newId
+    }
+
+    fun deleteUser(id: Int): Boolean {
+        return users.remove(id) != null
+    }
+
+    fun login(email: String, password: String): Boolean {
+        return users.values.any { it.email == email && it.password == password }
+    }
+}
+```
+
+---
+
+# 🟦 **6) Classe OrderService.kt**
+
+```kotlin
+class OrderService {
+
+    fun calculateDiscount(total: Double, eligible: Boolean): Double {
+        return if (eligible) total * 0.8 else total
+    }
+}
+```
+
+---
+
+# 🟩 **Maintenant les TESTS JUnit 5 → 25 tests demandés**
+
+---
+
+# 🟦 **Test CalculatorTest.kt**
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+
+class CalculatorTest {
+
+    private val calc = Calculator()
+
+    @Test
+    fun testAdd() { // 1
+        assertEquals(7, calc.add(3, 4))
+    }
+
+    @Test
+    fun testSubtractNegative() { // 2
+        assertEquals(-5, calc.subtract(3, 8))
+    }
+
+    @Test
+    fun testDivisionByZero() { // 3
+        assertThrows(IllegalArgumentException::class.java) {
+            calc.division(10, 0)
+        }
+    }
+
+    @Test
+    fun testCalculateDiscountCorrect() { // 8
+        assertEquals(90.0, calc.calculateDiscount(100.0, true))
+    }
+
+    @Test
+    fun testCalculateDiscountNotEligible() { // 9
+        assertEquals(100.0, calc.calculateDiscount(100.0, false))
+    }
+
+    @Test
+    fun testCalculateTotalPrice() { // 22
+        assertEquals(60.0, calc.calculateTotalPrice(listOf(10.0, 20.0, 30.0)))
+    }
+}
+```
+
+---
+
+# 🟦 **Test AuthValidatorTest.kt**
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+
+class AuthValidatorTest {
+
+    private val auth = AuthValidator()
+
+    @Test
+    fun testIsEmailValidCorrect() { // 4
+        assertTrue(auth.isEmailValid("test@mail.com"))
+    }
+
+    @Test
+    fun testIsEmailValidIncorrect() { // 5
+        assertFalse(auth.isEmailValid("invalid-email"))
+    }
+
+    @Test
+    fun testWeakPassword() { // 6
+        assertEquals("weak", auth.passwordStrength("abc"))
+    }
+
+    @Test
+    fun testStrongPassword() { // 7
+        assertEquals("strong", auth.passwordStrength("abc12345"))
+    }
+
+    @Test
+    fun testValidatePhoneCorrect() { // 23
+        assertTrue(auth.validatePhoneNumber("+212600000000"))
+    }
+
+    @Test
+    fun testValidatePhoneIncorrect() { // 24
+        assertFalse(auth.validatePhoneNumber("06-00-00"))
+    }
+}
+```
+
+---
+
+# 🟦 **Test ListUtilsTest.kt**
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+
+class ListUtilsTest {
+
+    private val utils = ListUtils()
+
+    @Test
+    fun testFilterEvenNumbers() { // 12
+        assertEquals(listOf(2, 4, 6), utils.filterEvenNumbers(listOf(1, 2, 3, 4, 5, 6)))
+    }
+
+    @Test
+    fun testFilterEvenNumbersEmptyList() { // 13
+        assertTrue(utils.filterEvenNumbers(emptyList()).isEmpty())
+    }
+
+    @Test
+    fun testSortListAscending() { // 14
+        assertEquals(listOf(1, 2, 3), utils.sortListAscending(listOf(3, 1, 2)))
+    }
+
+    @Test
+    fun testReverseString() { // 15
+        assertEquals("cba", utils.reverseString("abc"))
+    }
+
+    @Test
+    fun testReverseStringEmpty() { // 16
+        assertEquals("", utils.reverseString(""))
+    }
+}
+```
+
+---
+
+# 🟦 **Test UserManagerTest.kt**
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+import java.time.LocalDate
+
+class UserManagerTest {
+
+    private val manager = UserManager()
+
+    @Test
+    fun testLoginSuccess() { // 17
+        val user = User(0, "test@mail.com", LocalDate.of(2000, 1, 1), "pass123")
+        val id = manager.saveUser(user)
+        assertTrue(manager.login("test@mail.com", "pass123"))
+    }
+
+    @Test
+    fun testLoginFailWrongPassword() { // 18
+        val user = User(0, "user@mail.com", LocalDate.of(2000, 1, 1), "correct")
+        manager.saveUser(user)
+        assertFalse(manager.login("user@mail.com", "wrong"))
+    }
+
+    @Test
+    fun testSaveUserReturnsId() { // 19
+        val id = manager.saveUser(User(0, "x@mail.com", LocalDate.of(2000, 1, 1), "aaa"))
+        assertTrue(id > 0)
+    }
+
+    @Test
+    fun testDeleteUserSuccess() { // 20
+        val id = manager.saveUser(User(0, "y@mail.com", LocalDate.of(2000, 1, 1), "bbb"))
+        assertTrue(manager.deleteUser(id))
+    }
+
+    @Test
+    fun testDeleteUserFail() { // 21
+        assertFalse(manager.deleteUser(999))
+    }
+}
+```
+
+---
+
+# 🟦 **Test UserTest.kt**
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+import java.time.LocalDate
+
+class UserTest {
+
+    @Test
+    fun testUserAgeCorrect() { // 10
+        val user = User(1, "a@mail.com", LocalDate.now().minusYears(20), "test")
+        assertEquals(20, user.getAge())
+    }
+
+    @Test
+    fun testUserAgeFutureDate() { // 11
+        val user = User(1, "a@mail.com", LocalDate.now().plusDays(10), "test")
+        assertThrows(IllegalArgumentException::class.java) {
+            user.getAge()
+        }
+    }
+
+    @Test
+    fun testIsAdult() { // 25
+        val user = User(1, "a@mail.com", LocalDate.now().minusYears(18), "test")
+        assertTrue(user.isAdult())
+    }
+}
+```
+
+---
+
+# 🎉 **Tout est couvert : 25 tests validés !**
+
+Si tu veux, je peux :
+
+🔹 Générer un **projet Gradle complet**
+🔹 Ajouter **Mockito / MockK**
+🔹 Ajouter des **tests paramétrés**
+🔹 Organiser le projet selon une architecture propre (clean architecture)
+
+Souhaites-tu une version complète du projet ?
+
+
+
+Voici un **scénario BDD (Behavior Driven Development)** complet pour la fonctionnalité
+**Connexion avec email + mot de passe** dans une application Android.
+
+Je respecte la syntaxe Gherkin :
+➡️ **Feature**, **Scenario**, **Given**, **When**, **Then**
+
+---
+
+# 🟦 **Feature: Connexion utilisateur**
+
+```gherkin
+Feature: Connexion à l'application
+  Afin de pouvoir accéder à son espace personnel
+  En tant qu'utilisateur enregistré
+  Je veux pouvoir me connecter avec mon email et mon mot de passe
+```
+
+---
+
+# 🟩 **Scenario 1 : Connexion réussie**
+
+```gherkin
+Scenario: Connexion réussie
+  Given l'utilisateur ouvre l'écran de connexion
+  And l'utilisateur saisit un email valide "user@mail.com"
+  And l'utilisateur saisit un mot de passe correct "password123"
+  When il appuie sur le bouton "Se connecter"
+  Then l'utilisateur est redirigé vers l'écran d'accueil
+  And un message "Connexion réussie" est affiché
+```
+
+---
+
+# 🟩 **Scenario 2 : Échec – Email incorrect**
+
+```gherkin
+Scenario: Échec de connexion - email incorrect
+  Given l'utilisateur ouvre l'écran de connexion
+  And l'utilisateur saisit un email invalide "wrong@mail.com"
+  And l'utilisateur saisit un mot de passe correct "password123"
+  When il appuie sur le bouton "Se connecter"
+  Then un message d'erreur "Email incorrect" est affiché
+  And l'utilisateur reste sur l'écran de connexion
+```
+
+---
+
+# 🟩 **Scenario 3 : Échec – Mot de passe incorrect**
+
+```gherkin
+Scenario: Échec de connexion - mot de passe incorrect
+  Given l'utilisateur ouvre l'écran de connexion
+  And l'utilisateur saisit un email valide "user@mail.com"
+  And l'utilisateur saisit un mot de passe invalide "wrongpass"
+  When il appuie sur le bouton "Se connecter"
+  Then un message d'erreur "Mot de passe incorrect" est affiché
+  And l'utilisateur reste sur l'écran de connexion
+```
+
+---
+
+# 🟩 **Scenario 4 : Champs vides**
+
+```gherkin
+Scenario: Échec de connexion - champs vides
+  Given l'utilisateur ouvre l'écran de connexion
+  And l'utilisateur laisse le champ email vide
+  And l'utilisateur laisse le champ mot de passe vide
+  When il appuie sur le bouton "Se connecter"
+  Then un message "Veuillez remplir tous les champs" est affiché
+  And aucune tentative de connexion n'est effectuée
+```
+
+---
+
+# 🟩 **Scenario 5 : Format email invalide**
+
+```gherkin
+Scenario: Échec de connexion - format d'email invalide
+  Given l'utilisateur ouvre l'écran de connexion
+  And l'utilisateur saisit un email au mauvais format "user@com"
+  And l'utilisateur saisit un mot de passe "password123"
+  When il appuie sur le bouton "Se connecter"
+  Then un message "Format email invalide" est affiché
+  And l'utilisateur reste sur l'écran de connexion
+```
+
+---
+
+# 🎉 Scénarios BDD terminés !
+
+Souhaites-tu maintenant :
+🔹 La version **Android Espresso** des tests ?
+🔹 Une implémentation **Kotlin ViewModel + UI** correspondant à ces scénarios ?
+🔹 Une **feature file** Cucumber complète ?
+
+
+
+Voici une solution complète et fonctionnelle pour les quatre exercices demandés en **Kotlin** avec des **tests JUnit 5**. Chaque exercice est séparé pour plus de clarté.
+
+---
+
+# 🟦 **Exercice 1 — MathUtils**
+
+### MathUtils.kt
+
+```kotlin
+class MathUtils {
+
+    fun add(a: Int, b: Int): Int = a + b
+
+    fun subtract(a: Int, b: Int): Int = a - b
+
+    fun divide(a: Int, b: Int): Double {
+        if (b == 0) throw IllegalArgumentException("Division par zéro impossible")
+        return a.toDouble() / b
+    }
+
+    fun isEven(n: Int): Boolean = n % 2 == 0
+}
+```
+
+### MathUtilsTest.kt
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+
+class MathUtilsTest {
+
+    private val math = MathUtils()
+
+    @Test
+    fun testAdd() {
+        assertEquals(5, math.add(2, 3))
+        assertEquals(0, math.add(-1, 1))
+    }
+
+    @Test
+    fun testSubtract() {
+        assertEquals(1, math.subtract(3, 2))
+        assertEquals(-4, math.subtract(-2, 2))
+    }
+
+    @Test
+    fun testDivideValid() {
+        assertEquals(2.0, math.divide(4, 2))
+    }
+
+    @Test
+    fun testDivideByZero() {
+        assertThrows(IllegalArgumentException::class.java) {
+            math.divide(10, 0)
+        }
+    }
+
+    @Test
+    fun testIsEven() {
+        assertTrue(math.isEven(4))
+        assertFalse(math.isEven(5))
+    }
+}
+```
+
+---
+
+# 🟦 **Exercice 2 — Validation de mot de passe**
+
+### PasswordValidator.kt
+
+```kotlin
+fun validerMotDePasse(password: String): Boolean {
+    require(password.length >= 8) { "Le mot de passe doit contenir au moins 8 caractères" }
+    require(password.any { it.isUpperCase() }) { "Le mot de passe doit contenir au moins une majuscule" }
+    require(password.any { it.isDigit() }) { "Le mot de passe doit contenir au moins un chiffre" }
+    return true
+}
+```
+
+### PasswordValidatorTest.kt
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+
+class PasswordValidatorTest {
+
+    @Test
+    fun testValidPassword() {
+        assertTrue(validerMotDePasse("Abcdef12"))
+    }
+
+    @Test
+    fun testShortPassword() {
+        assertThrows(IllegalArgumentException::class.java) {
+            validerMotDePasse("Abc12")
+        }
+    }
+
+    @Test
+    fun testMissingUppercase() {
+        assertThrows(IllegalArgumentException::class.java) {
+            validerMotDePasse("abcdefgh1")
+        }
+    }
+
+    @Test
+    fun testMissingDigit() {
+        assertThrows(IllegalArgumentException::class.java) {
+            validerMotDePasse("Abcdefgh")
+        }
+    }
+}
+```
+
+---
+
+# 🟦 **Exercice 3 — ProductManager**
+
+### ProductManager.kt
+
+```kotlin
+class ProductManager {
+
+    private val products = mutableMapOf<String, Double>()
+
+    fun addProduct(name: String, price: Double) {
+        require(price > 0) { "Le prix doit être positif" }
+        products[name] = price
+    }
+
+    fun removeProduct(name: String) {
+        products.remove(name)
+    }
+
+    fun getProductPrice(name: String): Double? = products[name]
+
+    fun calculateTotalPrice(): Double = products.values.sum()
+}
+```
+
+### ProductManagerTest.kt
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+
+class ProductManagerTest {
+
+    private val pm = ProductManager()
+
+    @Test
+    fun testAddValidProduct() {
+        pm.addProduct("Laptop", 1500.0)
+        assertEquals(1500.0, pm.getProductPrice("Laptop"))
+    }
+
+    @Test
+    fun testAddNegativePrice() {
+        assertThrows(IllegalArgumentException::class.java) {
+            pm.addProduct("Invalid", -50.0)
+        }
+    }
+
+    @Test
+    fun testRemoveProduct() {
+        pm.addProduct("Phone", 800.0)
+        pm.removeProduct("Phone")
+        assertNull(pm.getProductPrice("Phone"))
+    }
+
+    @Test
+    fun testGetProductPrice() {
+        pm.addProduct("Mouse", 20.0)
+        assertEquals(20.0, pm.getProductPrice("Mouse"))
+        assertNull(pm.getProductPrice("Keyboard"))
+    }
+
+    @Test
+    fun testCalculateTotalPrice() {
+        pm.addProduct("A", 10.0)
+        pm.addProduct("B", 20.0)
+        pm.addProduct("C", 30.0)
+        assertEquals(60.0, pm.calculateTotalPrice())
+    }
+}
+```
+
+---
+
+# 🟦 **Exercice 4 — Book & Library**
+
+### Book.kt
+
+```kotlin
+data class Book(
+    val title: String,
+    val author: String,
+    var isAvailable: Boolean = true
+)
+```
+
+### Library.kt
+
+```kotlin
+class Library {
+
+    private val books = mutableListOf<Book>()
+
+    fun addBook(book: Book) {
+        books.add(book)
+    }
+
+    fun findBookByTitle(title: String): Book? {
+        return books.find { it.title == title }
+    }
+
+    fun borrowBook(title: String): Boolean {
+        val book = findBookByTitle(title)
+        return if (book != null && book.isAvailable) {
+            book.isAvailable = false
+            true
+        } else {
+            false
+        }
+    }
+}
+```
+
+### LibraryTest.kt
+
+```kotlin
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+
+class LibraryTest {
+
+    private val library = Library()
+
+    @Test
+    fun testAddBook() {
+        val book = Book("1984", "George Orwell")
+        library.addBook(book)
+        val found = library.findBookByTitle("1984")
+        assertNotNull(found)
+        assertEquals("1984", found?.title)
+    }
+
+    @Test
+    fun testFindBook() {
+        library.addBook(Book("Dune", "Frank Herbert"))
+        assertNotNull(library.findBookByTitle("Dune"))
+        assertNull(library.findBookByTitle("Unknown"))
+    }
+
+    @Test
+    fun testBorrowBookSuccess() {
+        library.addBook(Book("The Hobbit", "Tolkien"))
+        assertTrue(library.borrowBook("The Hobbit"))
+        assertFalse(library.findBookByTitle("The Hobbit")!!.isAvailable)
+    }
+
+    @Test
+    fun testBorrowBookAlreadyBorrowed() {
+        val book = Book("HP", "Rowling", isAvailable = false)
+        library.addBook(book)
+        assertFalse(library.borrowBook("HP"))
+    }
+
+    @Test
+    fun testBorrowBookNotFound() {
+        assertFalse(library.borrowBook("NonExistentBook"))
+    }
+}
+```
+
+---
+
+✅ **Cette solution couvre tous les exercices** avec :
+
+* Calculs et validation MathUtils
+* Validation mot de passe
+* Gestion produits
+* Gestion bibliothèque/livres
+* Tests unitaires avec **assertEquals, assertThrows, assertTrue, assertFalse, assertNotNull, assertNull**
+
+---
+
+Si tu veux, je peux te créer **un projet Gradle complet avec tous ces fichiers et tests prêts à exécuter dans IntelliJ/Android Studio**.
+
+Veux‑tu que je fasse ça ?

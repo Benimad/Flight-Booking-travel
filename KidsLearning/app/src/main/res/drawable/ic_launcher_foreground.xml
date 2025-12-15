@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <group android:scaleX="0.8"
+           android:scaleY="0.8"
+           android:pivotX="54"
+           android:pivotY="54">
+        
+        <!-- Book base -->
+        <path
+            android:pathData="M25,35 L83,35 L83,75 L25,75 Z"
+            android:fillColor="#FFFFFF"
+            android:strokeWidth="2"
+            android:strokeColor="#2C3E50" />
+        
+        <!-- Book spine -->
+        <path
+            android:pathData="M25,35 L30,30 L88,30 L83,35 Z"
+            android:fillColor="#E8E8E8" />
+        
+        <path
+            android:pathData="M83,35 L88,30 L88,70 L83,75 Z"
+            android:fillColor="#D0D0D0" />
+        
+        <!-- Letters on book -->
+        <!-- Letter A -->
+        <path
+            android:pathData="M35,50 L40,45 L45,50 L43,50 L42,48 L38,48 L37,50 Z M39,46 L41,46 L40,45.5 Z"
+            android:fillColor="#4A90E2" />
+        
+        <!-- Letter أ (Arabic Alif) -->
+        <path
+            android:pathData="M52,45 L52,52 M50,52 L54,52"
+            android:strokeWidth="2"
+            android:strokeColor="#F5A623"
+            android:strokeLineCap="round" />
+        
+        <!-- Letter B -->
+        <path
+            android:pathData="M60,45 L60,52 L63,52 Q65,52 65,50 Q65,48.5 63,48.5 L60,48.5 Q65,48.5 65,47 Q65,45 63,45 Z"
+            android:fillColor="#7ED321" />
+        
+        <!-- Sparkles around letters -->
+        <path
+            android:pathData="M32,42 L33,43 L32,44 L31,43 Z"
+            android:fillColor="#FFD93D" />
+        
+        <path
+            android:pathData="M68,42 L69,43 L68,44 L67,43 Z"
+            android:fillColor="#FFD93D" />
+        
+        <path
+            android:pathData="M48,40 L49,41 L48,42 L47,41 Z"
+            android:fillColor="#FFD93D" />
+        
+        <!-- Pencil -->
+        <path
+            android:pathData="M70,55 L75,60 L73,62 L68,57 Z"
+            android:fillColor="#F39C12" />
+        
+        <path
+            android:pathData="M75,60 L76,61 L74,63 L73,62 Z"
+            android:fillColor="#E67E22" />
+        
+        <!-- Pencil tip as path instead of circle -->
+        <path
+            android:pathData="M67,54.5 A1.5,1.5 0 1,1 67,57.5 A1.5,1.5 0 1,1 67,54.5 Z"
+            android:fillColor="#2C3E50" />
+    </group>
+</vector>

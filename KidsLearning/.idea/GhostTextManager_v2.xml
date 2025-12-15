@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GhostTextManager">
+    <option name="inputs">
+      <map>
+        <entry key="give promts pour cree bone ui ux cree bonne ui ux desin cette app lication plz bonne proffisionall; ui ux Application Kids-Learning (Android) &#10;1. Présentation &#10;Kids-Learning est une application Android destinée aux enfants. &#10;Elle aide l’enfant à apprendre et écrire les alphabets arabe et français grâce à des sons, une &#10;interface simple et des exercices interactifs. &#10;2. Objectifs &#10;• permettre à l’enfant d’apprendre l’alphabet arabe et français &#10;• permettre à l’enfant d’écrire chaque lettre sur l’écran &#10;• ajouter un son pour chaque lettre &#10;• aider l’enfant à mémoriser grâce aux réactions sonores &#10;3. Fonctionnalités fonctionnelles &#10;3.1 Alphabet arabe &#10;• afficher la liste complète des lettres &#10;• jouer le son correspondant quand l’enfant appuie sur une lettre &#10;• afficher la lettre en grand format pour la tracer &#10;• permettre à l’enfant de tracer la lettre avec le doigt &#10;• effacer ou recommencer le tracé &#10;3.2 Alphabet français &#10;• afficher la liste complète des lettres &#10;• jouer le son du nom de la lettre &#10;• afficher la lettre en grand format pour la tracer &#10;• effacer ou recommencer le tracé &#10;3.3 Sons et réactions &#10;• jouer un son quand l’enfant sélectionne une lettre &#10;• bouton pour répéter le son &#10;3.4 Interface enfant &#10;• icônes grandes &#10;• couleurs simples &#10;• navigation adaptée aux enfants &#10;4. Exigences non fonctionnelles &#10;• l’application doit fonctionner sur téléphones et tablettes &#10;• affichage responsive &#10;• utiliser les styles Android, couleurs, dimensions et ressources séparées &#10;• utiliser une architecture propre &#10;• respecter la structure d’un projet Android moderne &#10;• performance fluide sur appareils faibles &#10;• code propre, organisé et documenté &#10;• application utilisable hors-ligne (charger les données depuis un fichier JSON) &#10;5. Architecture recommandée &#10;• Activity ou Fragment pour gérer l’affichage &#10;• Canvas pour tracer les lettres &#10;• Room pour sauvegarder la progression &#10;• utilisation de RecyclerView pour afficher la liste des lettres &#10;• utilisation de ListView pour des listes simples">
+          <value>
+            <GhostTextMetaData>
+              <option name="count" value="1.0" />
+              <option name="timestamps">
+                <list>
+                  <option value="1765812328898" />
+                </list>
+              </option>
+            </GhostTextMetaData>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Kids-Learning"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KidsLearning"
+        tools:targetApi="31">
+
+        <!-- Main Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Splash Activity -->
+        <activity
+            android:name=".ui.activities.SplashActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Home Activity -->
+        <activity
+            android:name=".ui.activities.HomeActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Alphabet Grid Activity -->
+        <activity
+            android:name=".ui.activities.AlphabetGridActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Letter Detail Activity -->
+        <activity
+            android:name=".ui.activities.LetterDetailActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Drawing Activity -->
+        <activity
+            android:name=".ui.activities.DrawingActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Drawing Selection Activity -->
+        <activity
+            android:name=".ui.activities.DrawingSelectionActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Games Menu Activity -->
+        <activity
+            android:name=".ui.activities.GamesMenuActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Progress Activity -->
+        <activity
+            android:name=".ui.activities.ProgressActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+        <!-- Sounds Activity -->
+        <activity
+            android:name=".ui.activities.SoundsActivity"
+            android:theme="@style/Theme.KidsLearning"
+            android:screenOrientation="portrait" />
+
+    </application>
+
+</manifest>

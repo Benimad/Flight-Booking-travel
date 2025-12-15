@@ -1,0 +1,226 @@
+[
+  {
+    "id": "alif",
+    "character": "أ",
+    "soundFile": "arabic_alif.mp3",
+    "category": "ARABIC",
+    "strokeCount": 1,
+    "example": "أسد"
+  },
+  {
+    "id": "ba",
+    "character": "ب",
+    "soundFile": "arabic_ba.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "بطة"
+  },
+  {
+    "id": "ta",
+    "character": "ت",
+    "soundFile": "arabic_ta.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "تفاحة"
+  },
+  {
+    "id": "tha",
+    "character": "ث",
+    "soundFile": "arabic_tha.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "ثعلب"
+  },
+  {
+    "id": "jim",
+    "character": "ج",
+    "soundFile": "arabic_jim.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "جمل"
+  },
+  {
+    "id": "ha",
+    "character": "ح",
+    "soundFile": "arabic_ha.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "حصان"
+  },
+  {
+    "id": "kha",
+    "character": "خ",
+    "soundFile": "arabic_kha.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "خروف"
+  },
+  {
+    "id": "dal",
+    "character": "د",
+    "soundFile": "arabic_dal.mp3",
+    "category": "ARABIC",
+    "strokeCount": 1,
+    "example": "دب"
+  },
+  {
+    "id": "dhal",
+    "character": "ذ",
+    "soundFile": "arabic_dhal.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "ذئب"
+  },
+  {
+    "id": "ra",
+    "character": "ر",
+    "soundFile": "arabic_ra.mp3",
+    "category": "ARABIC",
+    "strokeCount": 1,
+    "example": "رمان"
+  },
+  {
+    "id": "zay",
+    "character": "ز",
+    "soundFile": "arabic_zay.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "زرافة"
+  },
+  {
+    "id": "sin",
+    "character": "س",
+    "soundFile": "arabic_sin.mp3",
+    "category": "ARABIC",
+    "strokeCount": 3,
+    "example": "سمكة"
+  },
+  {
+    "id": "shin",
+    "character": "ش",
+    "soundFile": "arabic_shin.mp3",
+    "category": "ARABIC",
+    "strokeCount": 3,
+    "example": "شمس"
+  },
+  {
+    "id": "sad",
+    "character": "ص",
+    "soundFile": "arabic_sad.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "صقر"
+  },
+  {
+    "id": "dad",
+    "character": "ض",
+    "soundFile": "arabic_dad.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "ضفدع"
+  },
+  {
+    "id": "ta2",
+    "character": "ط",
+    "soundFile": "arabic_ta2.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "طائر"
+  },
+  {
+    "id": "za",
+    "character": "ظ",
+    "soundFile": "arabic_za.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "ظبي"
+  },
+  {
+    "id": "ain",
+    "character": "ع",
+    "soundFile": "arabic_ain.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "عصفور"
+  },
+  {
+    "id": "ghain",
+    "character": "غ",
+    "soundFile": "arabic_ghain.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "غزال"
+  },
+  {
+    "id": "fa",
+    "character": "ف",
+    "soundFile": "arabic_fa.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "فيل"
+  },
+  {
+    "id": "qaf",
+    "character": "ق",
+    "soundFile": "arabic_qaf.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "قطة"
+  },
+  {
+    "id": "kaf",
+    "character": "ك",
+    "soundFile": "arabic_kaf.mp3",
+    "category": "ARABIC",
+    "strokeCount": 3,
+    "example": "كلب"
+  },
+  {
+    "id": "lam",
+    "character": "ل",
+    "soundFile": "arabic_lam.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "ليمون"
+  },
+  {
+    "id": "mim",
+    "character": "م",
+    "soundFile": "arabic_mim.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "ماء"
+  },
+  {
+    "id": "nun",
+    "character": "ن",
+    "soundFile": "arabic_nun.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "نحلة"
+  },
+  {
+    "id": "ha2",
+    "character": "ه",
+    "soundFile": "arabic_ha2.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "هدهد"
+  },
+  {
+    "id": "waw",
+    "character": "و",
+    "soundFile": "arabic_waw.mp3",
+    "category": "ARABIC",
+    "strokeCount": 1,
+    "example": "وردة"
+  },
+  {
+    "id": "ya",
+    "character": "ي",
+    "soundFile": "arabic_ya.mp3",
+    "category": "ARABIC",
+    "strokeCount": 2,
+    "example": "يد"
+  }
+]

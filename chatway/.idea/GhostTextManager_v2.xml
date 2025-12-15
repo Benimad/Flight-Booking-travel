@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GhostTextManager">
+    <option name="inputs">
+      <map>
+        <entry key="give me promtpt pou amelioration desing">
+          <value>
+            <GhostTextMetaData>
+              <option name="count" value="2.0" />
+              <option name="timestamps">
+                <list>
+                  <option value="1765807104668" />
+                  <option value="1765806474187" />
+                </list>
+              </option>
+            </GhostTextMetaData>
+          </value>
+        </entry>
+        <entry key="read my project and give me promtpt pou amelioration desing&#10;&#10;give me prompt I need you to improve the app's design. I'll send you the design images I want you to create. Because the app resembles WhatsApp, I want you to change the colors to make it my original, unique, and amazing design. I will give you a great design.&#10;&#10;You are a senior Mobile UI/UX Designer and Android Jetpack Compose expert.&#10;&#10;Improve and redesign a chat application inspired by WhatsApp, but make it 100% original, modern, and premium.&#10;&#10;The design must not copy WhatsApp colors or layout directly.">
+          <value>
+            <GhostTextMetaData>
+              <option name="count" value="1.0" />
+              <option name="timestamps">
+                <list>
+                  <option value="1765806305445" />
+                </list>
+              </option>
+            </GhostTextMetaData>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

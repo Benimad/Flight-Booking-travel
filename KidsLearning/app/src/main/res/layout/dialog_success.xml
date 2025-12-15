@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/spacing_large"
+    app:cardCornerRadius="@dimen/corner_radius_large"
+    app:cardElevation="@dimen/elevation_large">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_xlarge"
+        android:gravity="center"
+        android:background="@color/surface">
+
+        <!-- Success Icon -->
+        <ImageView
+            android:id="@+id/successIcon"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/ic_check_circle"
+            android:contentDescription="@string/success"
+            android:layout_marginBottom="@dimen/spacing_medium" />
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/successTitle"
+            style="@style/KidsText.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bravo"
+            android:textColor="@color/success_green"
+            android:layout_marginBottom="@dimen/spacing_small" />
+
+        <!-- Message -->
+        <TextView
+            android:id="@+id/successMessage"
+            style="@style/KidsText.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/success_message"
+            android:textAlignment="center"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="@dimen/spacing_large" />
+
+        <!-- Stars Row -->
+        <LinearLayout
+            android:id="@+id/starsContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="@dimen/spacing_large">
+
+            <ImageView
+                android:id="@+id/star1"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_star"
+                android:layout_marginHorizontal="@dimen/spacing_small"
+                android:contentDescription="@string/star" />
+
+            <ImageView
+                android:id="@+id/star2"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_star"
+                android:layout_marginHorizontal="@dimen/spacing_small"
+                android:contentDescription="@string/star" />
+
+            <ImageView
+                android:id="@+id/star3"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_star"
+                android:layout_marginHorizontal="@dimen/spacing_small"
+                android:contentDescription="@string/star" />
+        </LinearLayout>
+
+        <!-- Continue Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnContinue"
+            style="@style/KidsButton.Success"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target_large"
+            android:text="@string/continue_label"
+            app:icon="@drawable/ic_next"
+            app:iconGravity="end" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

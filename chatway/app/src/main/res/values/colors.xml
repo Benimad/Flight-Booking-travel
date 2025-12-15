@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ChatWay Brand Colors - Electric Blue Theme -->
+    <color name="deep_indigo">#0066FF</color>
+    <color name="soft_cyan">#00D9FF</color>
+    <color name="mint_green">#00E676</color>
+    <color name="coral_accent">#FF1744</color>
+    
+    <!-- Legacy WhatsApp Color Aliases (maps to Electric Blue theme) -->
+    <color name="whatsapp_green">#0066FF</color>
+    <color name="whatsapp_dark_green">#0052CC</color>
+
+    <!-- Legacy colors (deprecated - use electric blue theme) -->
+    <color name="chatway_primary">#3949AB</color>
+    <color name="chatway_secondary">#26C6DA</color>
+    <color name="chatway_accent">#FFB300</color>
+    <color name="chatway_coral">#FF7043</color>
+    
+    <!-- Background Colors -->
+    <color name="background_light">#F8F9FA</color>
+    <color name="background_dark">#0D1117</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_dark">#161B22</color>
+    
+    <!-- Standard Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#FF808080</color>
+    <color name="light_gray">#FFE0E0E0</color>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ChatWay" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="colorPrimary">@color/chatway_primary</item>
+        <item name="colorSecondary">@color/chatway_secondary</item>
+        <item name="colorTertiary">@color/chatway_accent</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="android:statusBarColor">@color/chatway_primary</item>
+    </style>
+    
+    <style name="Theme.ChatWay.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/chatway_primary</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.ChatWay</item>
+    </style>
+</resources>

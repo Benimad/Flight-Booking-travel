@@ -1,0 +1,53 @@
+{
+  "rules": {
+    "presence": {
+      "$userId": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $userId",
+        ".validate": "newData.hasChildren(['online', 'lastSeen'])"
+      }
+    },
+    "typing": {
+      "$chatId": {
+        ".read": "auth != null",
+        "$userId": {
+          ".write": "auth != null && auth.uid == $userId",
+          ".validate": "newData.hasChildren(['userId', 'timestamp'])"
+        }
+      }
+    },
+    "calls": {
+      "$callId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "offer": {
+          ".validate": "newData.hasChildren(['type', 'sdp'])"
+        },
+        "answer": {
+          ".validate": "newData.hasChildren(['type', 'sdp'])"
+        },
+        "callerCandidates": {
+          "$candidateId": {
+            ".validate": "newData.hasChildren(['candidate', 'sdpMid', 'sdpMLineIndex'])"
+          }
+        },
+        "receiverCandidates": {
+          "$candidateId": {
+            ".validate": "newData.hasChildren(['candidate', 'sdpMid', 'sdpMLineIndex'])"
+          }
+        }
+      }
+    },
+    "incoming_calls": {
+      "$userId": {
+        ".read": "auth != null && auth.uid == $userId",
+        "$callId": {
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['callerId', 'callerName', 'isVideo', 'timestamp'])"
+        }
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}

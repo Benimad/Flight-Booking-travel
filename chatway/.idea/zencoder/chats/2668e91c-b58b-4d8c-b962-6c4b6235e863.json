@@ -1,0 +1,169 @@
+{
+    "checksum": "3ee567276d5019589915092ebaab835bdb627ad76e4e3874820291237ff15a60",
+    "data": {
+    "id": "2668e91c-b58b-4d8c-b962-6c4b6235e863",
+    "createdAt": 1765735000074,
+    "updatedAt": 1765735000464,
+    "title": "LumenChat Studio",
+    "messages": [
+        {
+            "id": "71227607-a205-4fd5-bfb1-543b20143ebe",
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "I need you to improve the app's design. I'll send you the design images I want you to create. Because the app resembles WhatsApp, I want you to change the colors to make it my original, unique, and amazing design. I will give you a great design."
+                },
+                {
+                    "type": "text",
+                    "text": "You are a senior Mobile UI/UX Designer and Android Jetpack Compose expert."
+                },
+                {
+                    "type": "text",
+                    "text": "Improve and redesign a chat application inspired by WhatsApp, but make it 100% original, modern, and premium."
+                },
+                {
+                    "type": "text",
+                    "text": "The design must not copy WhatsApp colors or layout directly."
+                },
+                {
+                    "type": "text",
+                    "text": "mee desin dans cette image "
+                },
+                {
+                    "type": "fileMention",
+                    "fileName": "Capture d'écran 2025-12-12 085857.png",
+                    "path": "..\\..\\Pictures\\Capture d'écran 2025-12-12 085857.png",
+                    "fsPath": "C:/Users/AdMin/Pictures/Capture d'écran 2025-12-12 085857.png"
+                }
+            ],
+            "context": {
+                "attachedFiles": [
+                    {
+                        "path": "..\\..\\Pictures\\Capture d'écran 2025-12-12 085857.png",
+                        "fsPath": "C:/Users/AdMin/Pictures/Capture d'écran 2025-12-12 085857.png"
+                    }
+                ]
+            },
+            "createdAt": 1765735000081,
+            "isInternal": false,
+            "rawContent": {
+                "type": "doc",
+                "content": [
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "I need you to improve the app's design. I'll send you the design images I want you to create. Because the app resembles WhatsApp, I want you to change the colors to make it my original, unique, and amazing design. I will give you a great design."
+                            }
+                        ]
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "You are a senior Mobile UI/UX Designer and Android Jetpack Compose expert."
+                            }
+                        ]
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Improve and redesign a chat application inspired by WhatsApp, but make it 100% original, modern, and premium."
+                            }
+                        ]
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "The design must not copy WhatsApp colors or layout directly."
+                            }
+                        ]
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "mee desin dans cette image "
+                            },
+                            {
+                                "type": "mention",
+                                "attrs": {
+                                    "label": "Capture d'écran 2025-12-12 085857.png",
+                                    "summary": null,
+                                    "description": null,
+                                    "type": "file",
+                                    "path": "..\\..\\Pictures\\Capture d'écran 2025-12-12 085857.png",
+                                    "fsPath": "C:/Users/AdMin/Pictures/Capture d'écran 2025-12-12 085857.png",
+                                    "contentType": null,
+                                    "name": null,
+                                    "uri": null,
+                                    "tooltip": null,
+                                    "sessionId": null,
+                                    "timestamp": null,
+                                    "content": null
+                                }
+                            },
+                            {
+                                "type": "text",
+                                "text": " "
+                            }
+                        ]
+                    }
+                ]
+            },
+            "autoAppliedRules": []
+        },
+        {
+            "id": "3dc4aaea-19df-4e06-9e90-a386201c4ac9",
+            "role": "system",
+            "content": [
+                {
+                    "type": "errorText",
+                    "text": "We couldn't find Claude Code on your machine. Install it or set the path to the executable.\r\nAlso make sure you are using global claude installation.",
+                    "title": "Claude Code isn't installed",
+                    "actions": [
+                        {
+                            "type": "externalAction",
+                            "title": "Install",
+                            "action": "installClaudeCode",
+                            "keepEnabled": true,
+                            "buttonType": "primary"
+                        },
+                        {
+                            "type": "externalAction",
+                            "title": "Set Path",
+                            "action": "openAgentsRuntimeSettings",
+                            "keepEnabled": true
+                        },
+                        {
+                            "type": "externalAction",
+                            "title": "Try again",
+                            "action": "regenerateLastAnswer"
+                        }
+                    ]
+                }
+            ],
+            "createdAt": 1765735000464,
+            "isInternal": false
+        }
+    ],
+    "isAgent": true,
+    "isNameGenerated": true,
+    "isCustomAgent": false,
+    "isUnitTestsAgent": false,
+    "isE2EAgent": false,
+    "isWebDevAgent": false,
+    "isQnaAgent": false,
+    "isRepoInfoAgent": false,
+    "model": "auto",
+    "agentsRuntime": "claude-code"
+}
+}

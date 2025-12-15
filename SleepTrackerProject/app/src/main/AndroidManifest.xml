@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - Configuration des permissions et composants de l'application -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    
+    <!-- Permissions pour les notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"
+        tools:targetApi="33" />
+    
+    <!-- Permissions pour les capteurs (optionnel) -->
+    <uses-permission android:name="android.permission.BODY_SENSORS"
+        tools:ignore="ForegroundServiceType" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    
+    <!-- Permissions pour les alarmes -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        tools:ignore="ExactAlarm" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    
+    <!-- Permissions pour le stockage -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"
+        tools:ignore="ScopedStorage" />
+    
+    <!-- Permissions pour le wakelock (maintien de l'écran allumé si nécessaire) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- Configuration RTL pour l'arabe -->
+    <uses-feature
+        android:name="android.software.app_widgets"
+        android:required="false" />
+    
+    <application
+        android:name=".SleepTrackerApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SleepTracker"
+        android:hardwareAccelerated="true"
+        android:largeHeap="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="31">
+
+        <!-- Configuration des activités -->
+        
+        <!-- SplashActivity - Écran de démarrage -->
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SleepTracker.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- OnboardingActivity - Pages de présentation -->
+        <activity
+            android:name=".activities.OnboardingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SleepTracker.NoActionBar"
+            android:parentActivityName=".activities.SplashActivity" />
+
+        <!-- AuthActivity - Authentification -->
+        <activity
+            android:name=".activities.AuthActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SleepTracker.NoActionBar"
+            android:parentActivityName=".activities.SplashActivity" />
+
+        <!-- MainActivity - Activité principale avec onglets -->
+        <activity
+            android:name=".activities.MainActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SleepTracker.NoActionBar"
+            android:parentActivityName=".activities.SplashActivity"
+            android:launchMode="singleTop" />
+
+        <!-- Configuration du FileProvider pour l'export de données -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- WorkManager pour les rappels -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
+
+        <!-- Configuration du partage de fichiers -->
+        <intent-filter>
+            <action android:name="android.intent.action.SEND" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:mimeType="text/csv" />
+            <data android:mimeType="application/octet-stream" />
+        </intent-filter>
+
+    </application>
+
+</manifest>

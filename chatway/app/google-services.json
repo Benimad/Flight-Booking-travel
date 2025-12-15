@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "19052981544",
+    "project_id": "chat-3e4d8",
+    "storage_bucket": "chat-3e4d8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:19052981544:android:fa4af280874b2a5e2af41d",
+        "android_client_info": {
+          "package_name": "com.chatway"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "19052981544-4l3bbv38a9m1hg9f64p2erc6t4seuuoo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtZ3iuPEQhcGr7jb3iaybN6i9WMFVh5Ag"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "19052981544-4l3bbv38a9m1hg9f64p2erc6t4seuuoo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

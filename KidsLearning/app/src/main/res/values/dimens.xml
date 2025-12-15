@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing System -->
+    <dimen name="spacing_tiny">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="spacing_xlarge">32dp</dimen>
+    <dimen name="spacing_xxlarge">48dp</dimen>
+
+    <!-- Touch Target Sizes (Child-Friendly) -->
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="touch_target_medium">64dp</dimen>
+    <dimen name="touch_target_large">80dp</dimen>
+    <dimen name="touch_target_xlarge">120dp</dimen>
+
+    <!-- Button Sizes -->
+    <dimen name="button_height_small">48dp</dimen>
+    <dimen name="button_height_medium">64dp</dimen>
+    <dimen name="button_height_large">80dp</dimen>
+    <dimen name="button_corner_radius">24dp</dimen>
+    <dimen name="button_corner_radius_small">16dp</dimen>
+
+    <!-- Card Dimensions -->
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="card_corner_radius_large">16dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="card_elevation_pressed">2dp</dimen>
+    <dimen name="card_elevation_raised">8dp</dimen>
+
+    <!-- Corner Radius -->
+    <dimen name="corner_radius">8dp</dimen>
+    <dimen name="corner_radius_medium">12dp</dimen>
+    <dimen name="corner_radius_large">16dp</dimen>
+    <dimen name="corner_radius_xlarge">24dp</dimen>
+
+    <!-- Elevation -->
+    <dimen name="elevation_small">2dp</dimen>
+    <dimen name="elevation_medium">4dp</dimen>
+    <dimen name="elevation_large">8dp</dimen>
+    <dimen name="elevation_xlarge">12dp</dimen>
+
+    <!-- Letter Tile Dimensions -->
+    <dimen name="letter_tile_size">100dp</dimen>
+    <dimen name="letter_tile_size_tablet">120dp</dimen>
+    <dimen name="letter_tile_margin">4dp</dimen>
+    <dimen name="letter_tile_padding">8dp</dimen>
+
+    <!-- Text Sizes (Child-Friendly) -->
+    <dimen name="text_size_tiny">10sp</dimen>
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_medium">16sp</dimen>
+    <dimen name="text_size_large">18sp</dimen>
+    <dimen name="text_size_title">20sp</dimen>
+    <dimen name="text_size_heading">24sp</dimen>
+    <dimen name="text_size_display">32sp</dimen>
+    <dimen name="text_size_letter">48sp</dimen>
+    <dimen name="text_size_letter_large">64sp</dimen>
+    <dimen name="text_size_canvas">200sp</dimen>
+
+    <!-- Icon Sizes -->
+    <dimen name="icon_size_small">24dp</dimen>
+    <dimen name="icon_size_medium">32dp</dimen>
+    <dimen name="icon_size_large">48dp</dimen>
+    <dimen name="icon_size_xlarge">64dp</dimen>
+
+    <!-- Canvas Drawing -->
+    <dimen name="canvas_stroke_width">5dp</dimen>
+    <dimen name="canvas_guide_stroke_width">2dp</dimen>
+
+    <!-- Progress Bar -->
+    <dimen name="progress_bar_height">8dp</dimen>
+    <dimen name="progress_bar_height_large">12dp</dimen>
+    <dimen name="progress_bar_corner_radius">4dp</dimen>
+
+    <!-- Grid Columns -->
+    <integer name="grid_columns_phone">3</integer>
+    <integer name="grid_columns_phone_landscape">4</integer>
+    <integer name="grid_columns_tablet">5</integer>
+    <integer name="grid_columns_tablet_landscape">6</integer>
+</resources>

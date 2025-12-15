@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/letterCard"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/letter_tile_size"
+    android:layout_margin="@dimen/letter_tile_margin"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    app:cardCornerRadius="@dimen/card_corner_radius_large"
+    app:cardElevation="@dimen/card_elevation">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Background Color View (will be set programmatically) -->
+        <View
+            android:id="@+id/colorBackground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Letter Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/letter_tile_padding">
+
+            <TextView
+                android:id="@+id/letterText"
+                style="@style/KidsText.Letter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_white"
+                tools:text="أ" />
+
+            <!-- Status Indicator (Star for completed) -->
+            <ImageView
+                android:id="@+id/statusIcon"
+                android:layout_width="@dimen/icon_size_small"
+                android:layout_height="@dimen/icon_size_small"
+                android:layout_marginTop="@dimen/spacing_tiny"
+                android:contentDescription="@string/letter_completed"
+                android:src="@drawable/ic_star"
+                android:visibility="gone"
+                app:tint="@color/letter_perfect"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</androidx.cardview.widget.CardView>

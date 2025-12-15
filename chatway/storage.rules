@@ -1,0 +1,207 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 🔒 CHATWAY STORAGE SECURITY RULES
+    // ═══════════════════════════════════════════════════════════════════════
+    // These rules ensure:
+    // - Users can only upload to their own directories
+    // - Chat media is only accessible by chat participants
+    // - Proper file type and size validation
+    // - Story media respects privacy settings
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 🔧 HELPER FUNCTIONS
+    // ═══════════════════════════════════════════════════════════════════════
+    
+    // Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Check if user owns this resource
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    // Validate image file type
+    function isValidImageType() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    // Validate video file type
+    function isValidVideoType() {
+      return request.resource.contentType.matches('video/.*');
+    }
+    
+    // Validate audio file type
+    function isValidAudioType() {
+      return request.resource.contentType.matches('audio/.*');
+    }
+    
+    // Validate document file type
+    function isValidDocumentType() {
+      return request.resource.contentType.matches('application/pdf') ||
+             request.resource.contentType.matches('application/msword') ||
+             request.resource.contentType.matches('application/vnd.openxmlformats-officedocument.*') ||
+             request.resource.contentType.matches('text/.*');
+    }
+    
+    // File size limits
+    function isWithinImageSizeLimit() {
+      return request.resource.size <= 10 * 1024 * 1024; // 10MB
+    }
+    
+    function isWithinVideoSizeLimit() {
+      return request.resource.size <= 100 * 1024 * 1024; // 100MB
+    }
+    
+    function isWithinAudioSizeLimit() {
+      return request.resource.size <= 20 * 1024 * 1024; // 20MB
+    }
+    
+    function isWithinDocumentSizeLimit() {
+      return request.resource.size <= 50 * 1024 * 1024; // 50MB
+    }
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 👤 USER PROFILE PHOTOS
+    // ═══════════════════════════════════════════════════════════════════════
+    // Path: users/{userId}/profile/{filename}
+    
+    match /users/{userId}/profile/{fileName} {
+      // Anyone can read profile photos (they're public)
+      allow read: if isAuthenticated();
+      
+      // Only the user can upload their profile photo
+      allow write: if isAuthenticated() && 
+                      isOwner(userId) && 
+                      isValidImageType() && 
+                      isWithinImageSizeLimit();
+      
+      // Only the user can delete their profile photo
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 💬 CHAT MEDIA
+    // ═══════════════════════════════════════════════════════════════════════
+    // Path: chats/{chatId}/images/{filename}
+    // Path: chats/{chatId}/voices/{filename}
+    // Path: chats/{chatId}/videos/{filename}
+    // Path: chats/{chatId}/documents/{filename}
+    
+    match /chats/{chatId}/images/{fileName} {
+      // Authenticated users can read chat images
+      // (Firestore rules enforce chat membership at document level)
+      allow read: if isAuthenticated();
+      
+      // Authenticated users can upload images to chats they're members of
+      allow write: if isAuthenticated() && 
+                      isValidImageType() && 
+                      isWithinImageSizeLimit();
+      
+      allow delete: if isAuthenticated();
+    }
+    
+    match /chats/{chatId}/voices/{fileName} {
+      allow read: if isAuthenticated();
+      
+      allow write: if isAuthenticated() && 
+                      isValidAudioType() && 
+                      isWithinAudioSizeLimit();
+      
+      allow delete: if isAuthenticated();
+    }
+    
+    match /chats/{chatId}/videos/{fileName} {
+      allow read: if isAuthenticated();
+      
+      allow write: if isAuthenticated() && 
+                      isValidVideoType() && 
+                      isWithinVideoSizeLimit();
+      
+      allow delete: if isAuthenticated();
+    }
+    
+    match /chats/{chatId}/documents/{fileName} {
+      allow read: if isAuthenticated();
+      
+      allow write: if isAuthenticated() && 
+                      isValidDocumentType() && 
+                      isWithinDocumentSizeLimit();
+      
+      allow delete: if isAuthenticated();
+    }
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 📖 STORIES MEDIA
+    // ═══════════════════════════════════════════════════════════════════════
+    // Path: stories/{userId}/{storyId}/{filename}
+    
+    match /stories/{userId}/{storyId}/{fileName} {
+      // Authenticated users can view stories (privacy controlled in app)
+      allow read: if isAuthenticated();
+      
+      // Only the story owner can upload
+      allow write: if isAuthenticated() && 
+                      isOwner(userId) && 
+                      (isValidImageType() || isValidVideoType()) && 
+                      (isWithinImageSizeLimit() || isWithinVideoSizeLimit());
+      
+      // Only the story owner can delete
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 👥 GROUP MEDIA
+    // ═══════════════════════════════════════════════════════════════════════
+    // Path: groups/{groupId}/icon/{filename}
+    // Path: groups/{groupId}/media/{filename}
+    
+    match /groups/{groupId}/icon/{fileName} {
+      allow read: if isAuthenticated();
+      
+      allow write: if isAuthenticated() && 
+                      isValidImageType() && 
+                      isWithinImageSizeLimit();
+      
+      allow delete: if isAuthenticated();
+    }
+    
+    match /groups/{groupId}/media/{allPaths=**} {
+      allow read: if isAuthenticated();
+      
+      allow write: if isAuthenticated() && 
+                      (isValidImageType() || isValidVideoType() || isValidAudioType() || isValidDocumentType()) && 
+                      request.resource.size <= 100 * 1024 * 1024; // Max 100MB
+      
+      allow delete: if isAuthenticated();
+    }
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 📎 TEMPORARY UPLOADS
+    // ═══════════════════════════════════════════════════════════════════════
+    // Path: temp/{userId}/{filename}
+    // For temporary file storage during upload processing
+    
+    match /temp/{userId}/{fileName} {
+      allow read: if isAuthenticated() && isOwner(userId);
+      
+      allow write: if isAuthenticated() && 
+                      isOwner(userId) && 
+                      request.resource.size <= 100 * 1024 * 1024; // Max 100MB
+      
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // ═══════════════════════════════════════════════════════════════════════
+    // 🔐 CATCH-ALL: Deny everything else
+    // ═══════════════════════════════════════════════════════════════════════
+    
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,210 @@
+[
+  {
+    "id": "a",
+    "character": "A",
+    "soundFile": "french_a.mp3",
+    "category": "FRENCH",
+    "strokeCount": 3,
+    "example": "Avion"
+  },
+  {
+    "id": "b",
+    "character": "B",
+    "soundFile": "french_b.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Ballon"
+  },
+  {
+    "id": "c",
+    "character": "C",
+    "soundFile": "french_c.mp3",
+    "category": "FRENCH",
+    "strokeCount": 1,
+    "example": "Chat"
+  },
+  {
+    "id": "d",
+    "character": "D",
+    "soundFile": "french_d.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Dinosaure"
+  },
+  {
+    "id": "e",
+    "character": "E",
+    "soundFile": "french_e.mp3",
+    "category": "FRENCH",
+    "strokeCount": 4,
+    "example": "Éléphant"
+  },
+  {
+    "id": "f",
+    "character": "F",
+    "soundFile": "french_f.mp3",
+    "category": "FRENCH",
+    "strokeCount": 3,
+    "example": "Fleur"
+  },
+  {
+    "id": "g",
+    "character": "G",
+    "soundFile": "french_g.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Guitare"
+  },
+  {
+    "id": "h",
+    "character": "H",
+    "soundFile": "french_h.mp3",
+    "category": "FRENCH",
+    "strokeCount": 3,
+    "example": "Hélicoptère"
+  },
+  {
+    "id": "i",
+    "character": "I",
+    "soundFile": "french_i.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Île"
+  },
+  {
+    "id": "j",
+    "character": "J",
+    "soundFile": "french_j.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Jardin"
+  },
+  {
+    "id": "k",
+    "character": "K",
+    "soundFile": "french_k.mp3",
+    "category": "FRENCH",
+    "strokeCount": 3,
+    "example": "Koala"
+  },
+  {
+    "id": "l",
+    "character": "L",
+    "soundFile": "french_l.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Lion"
+  },
+  {
+    "id": "m",
+    "character": "M",
+    "soundFile": "french_m.mp3",
+    "category": "FRENCH",
+    "strokeCount": 4,
+    "example": "Maison"
+  },
+  {
+    "id": "n",
+    "character": "N",
+    "soundFile": "french_n.mp3",
+    "category": "FRENCH",
+    "strokeCount": 3,
+    "example": "Nuage"
+  },
+  {
+    "id": "o",
+    "character": "O",
+    "soundFile": "french_o.mp3",
+    "category": "FRENCH",
+    "strokeCount": 1,
+    "example": "Oiseau"
+  },
+  {
+    "id": "p",
+    "character": "P",
+    "soundFile": "french_p.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Papillon"
+  },
+  {
+    "id": "q",
+    "character": "Q",
+    "soundFile": "french_q.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Quatre"
+  },
+  {
+    "id": "r",
+    "character": "R",
+    "soundFile": "french_r.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Robot"
+  },
+  {
+    "id": "s",
+    "character": "S",
+    "soundFile": "french_s.mp3",
+    "category": "FRENCH",
+    "strokeCount": 1,
+    "example": "Soleil"
+  },
+  {
+    "id": "t",
+    "character": "T",
+    "soundFile": "french_t.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Train"
+  },
+  {
+    "id": "u",
+    "character": "U",
+    "soundFile": "french_u.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Usine"
+  },
+  {
+    "id": "v",
+    "character": "V",
+    "soundFile": "french_v.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Voiture"
+  },
+  {
+    "id": "w",
+    "character": "W",
+    "soundFile": "french_w.mp3",
+    "category": "FRENCH",
+    "strokeCount": 4,
+    "example": "Wagon"
+  },
+  {
+    "id": "x",
+    "character": "X",
+    "soundFile": "french_x.mp3",
+    "category": "FRENCH",
+    "strokeCount": 2,
+    "example": "Xylophone"
+  },
+  {
+    "id": "y",
+    "character": "Y",
+    "soundFile": "french_y.mp3",
+    "category": "FRENCH",
+    "strokeCount": 3,
+    "example": "Yaourt"
+  },
+  {
+    "id": "z",
+    "character": "Z",
+    "soundFile": "french_z.mp3",
+    "category": "FRENCH",
+    "strokeCount": 3,
+    "example": "Zèbre"
+  }
+]

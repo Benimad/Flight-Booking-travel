@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name -->
+    <string name="app_name">Kids-Learning</string>
+    <string name="app_subtitle">Apprendre en s\'amusant!</string>
+    <string name="app_logo">Logo de l\'application</string>
+
+    <!-- Main Navigation -->
+    <string name="arabic_alphabet">Alphabet Arabe</string>
+    <string name="french_alphabet">Alphabet Français</string>
+    <string name="games">Jeux</string>
+    <string name="progress">Progrès</string>
+    <string name="sounds">Sons</string>
+    <string name="settings">Paramètres</string>
+
+    <!-- Letter Actions -->
+    <string name="play_sound">Écouter</string>
+    <string name="practice_tracing">Tracer</string>
+    <string name="letter_detail">Détails de la lettre</string>
+    <string name="previous">Précédent</string>
+    <string name="next">Suivant</string>
+    <string name="clear">Effacer</string>
+    <string name="sound">Son</string>
+    <string name="continue_text">Continuer</string>
+
+    <!-- Status Messages -->
+    <string name="letter_completed">Lettre complétée</string>
+    <string name="great_job">Bravo!</string>
+    <string name="bravo">Bravo!</string>
+    <string name="letter_completed_message">Tu as très bien tracé la lettre!</string>
+    <string name="success">Succès</string>
+    <string name="success_message">Tu as réussi! Continue comme ça!</string>
+    <string name="error">Erreur</string>
+    <string name="try_again">Essaie encore!</string>
+    <string name="error_message">Pas de problème, tu peux réessayer!</string>
+    <string name="retry">Réessayer</string>
+    <string name="skip">Passer</string>
+    <string name="continue_label">Continuer</string>
+    <string name="star">Étoile</string>
+    <string name="achievement">Réalisation</string>
+    <string name="achievement_unlocked">Récompense débloquée!</string>
+    <string name="achievement_description">Tu as accompli quelque chose d\'incroyable!</string>
+    <string name="awesome">Génial!</string>
+
+    <!-- Accessibility -->
+    <string name="back_button">Retour</string>
+    <string name="close_button">Fermer</string>
+
+    <!-- Alphabet Lists -->
+    <string name="arabic_letters">28 lettres arabes</string>
+    <string name="french_letters">26 lettres françaises</string>
+
+    <!-- Progress Tracking -->
+    <string name="letters_learned">Lettres apprises</string>
+    <string name="completion_rate">Taux de complétion</string>
+    <string name="total_practice_time">Temps de pratique</string>
+
+    <!-- Settings -->
+    <string name="sound_effects">Effets sonores</string>
+    <string name="music">Musique</string>
+    <string name="language">Langue</string>
+    <string name="reset_progress">Réinitialiser la progression</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+</resources>

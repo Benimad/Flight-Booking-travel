@@ -1,0 +1,719 @@
+package com.chatway.ui.screens
+
+import android.net.Uri
+import androidx.compose.animation.*
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
+import com.chatway.domain.model.Message
+import com.chatway.domain.model.MessageStatus
+import com.chatway.domain.model.MessageType
+import com.chatway.ui.components.*
+import com.chatway.ui.theme.*
+import com.chatway.ui.viewmodel.ChatViewModel
+import com.chatway.ui.viewmodel.AuthViewModel
+import kotlinx.coroutines.launch
+
+/**
+ * Enhanced ChatScreen with all animations and features
+ */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@Suppress("DEPRECATION")
+@Composable
+fun EnhancedChatScreen(
+    conversationId: String,
+    onNavigateBack: () -> Unit,
+    viewModel: ChatViewModel = hiltViewModel(),
+    authViewModel: AuthViewModel = hiltViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    val messages by viewModel.messages.collectAsState()
+    val otherUser by viewModel.otherUser.collectAsState()
+    var isTyping by remember { mutableStateOf(false) }
+
+    var messageText by remember { mutableStateOf("") }
+    var showImagePicker by remember { mutableStateOf(false) }
+    var showVoiceRecorder by remember { mutableStateOf(false) }
+    var selectedMessage by remember { mutableStateOf<Message?>(null) }
+    var showContextMenu by remember { mutableStateOf(false) }
+    var replyToMessage by remember { mutableStateOf<Message?>(null) }
+
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+    val clipboardManager = LocalClipboardManager.current
+
+    LaunchedEffect(conversationId) {
+        viewModel.loadMessages(conversationId)
+    }
+
+    LaunchedEffect(messages.size) {
+        if (messages.isNotEmpty()) {
+            coroutineScope.launch {
+                listState.animateScrollToItem(messages.size - 1)
+            }
+        }
+    }
+
+    // Image picker
+    ImagePickerSheet(
+        onImageSelected = { uri ->
+            // Handle image upload
+            // viewModel.sendImageMessage(conversationId, uri)
+        },
+        onDismiss = { showImagePicker = false },
+        showSheet = showImagePicker
+    )
+
+    // Context menu
+    selectedMessage?.let { message ->
+        MessageContextMenu(
+            showMenu = showContextMenu,
+            onDismiss = { showContextMenu = false },
+            onReply = {
+                replyToMessage = message
+            },
+            onCopy = {
+                clipboardManager.setText(AnnotatedString(message.text))
+            },
+            onForward = {
+                // Handle forward
+            },
+            onDelete = {
+                // Handle delete
+                // viewModel.deleteMessage(message.id)
+            },
+            onInfo = {
+                // Show message info
+            },
+            isFromMe = message.senderId == (authViewModel.getCurrentUserId() ?: "")
+        )
+    }
+
+    Surface(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFF25D366),
+                            Color(0xFF128C7E)
+                        )
+                    )
+                )
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                // Top Bar with animations
+                EnhancedChatTopBar(
+                    userName = otherUser?.name ?: "Chat",
+                    userPhoto = otherUser?.photoUrl,
+                    isOnline = otherUser?.isOnline ?: false,
+                    isTyping = isTyping,
+                    onNavigateBack = onNavigateBack,
+                    onVideoCall = { /* Handle video call */ },
+                    onVoiceCall = { /* Handle voice call */ }
+                )
+
+                // Messages Area
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                ) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        if (uiState.isLoading) {
+                            ChatListSkeleton(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(16.dp)
+                            )
+                        } else {
+                            LazyColumn(
+                                state = listState,
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(vertical = 8.dp)
+                            ) {
+                                items(messages, key = { it.id }) { message ->
+                                    val isFromMe = message.senderId == (authViewModel.getCurrentUserId() ?: "")
+
+                                    MessageEntryAnimation(visible = true) {
+                                        SwipeToReplyContainer(
+                                            onReply = { replyToMessage = message },
+                                            isFromMe = isFromMe
+                                        ) {
+                                            EnhancedMessageBubble(
+                                                message = message,
+                                                isFromMe = isFromMe,
+                                                onLongPress = {
+                                                    selectedMessage = message
+                                                    showContextMenu = true
+                                                },
+                                                modifier = Modifier.animateItemPlacement()
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Typing indicator (if needed, add outside Box)
+                        if (isTyping) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.BottomStart)
+                                    .padding(16.dp)
+                            ) {
+                                TypingIndicator(userName = otherUser?.name)
+                            }
+                        }
+                    }
+                }
+
+                // Reply preview
+                AnimatedVisibility(
+                    visible = replyToMessage != null,
+                    enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                    exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
+                ) {
+                    replyToMessage?.let { message ->
+                        EnhancedReplyPreview(
+                            message = message,
+                            onCancel = { replyToMessage = null }
+                        )
+                    }
+                }
+
+                // Voice recorder
+                if (showVoiceRecorder) {
+                    VoiceMessageRecorder(
+                        onRecordingComplete = { audioUrl ->
+                            // Handle voice message
+                            // viewModel.sendVoiceMessage(conversationId, audioUrl)
+                            showVoiceRecorder = false
+                        },
+                        onCancel = { showVoiceRecorder = false }
+                    )
+                } else {
+                    // Message Input Area
+                    EnhancedMessageInput(
+                        messageText = messageText,
+                        onMessageChange = {
+                            messageText = it
+                            isTyping = it.isNotEmpty()
+                            // viewModel.updateTypingStatus(conversationId, it.isNotEmpty())
+                        },
+                        onSendMessage = {
+                            if (messageText.isNotBlank()) {
+                                viewModel.sendMessage(
+                                    conversationId = conversationId,
+                                    text = messageText,
+                                    senderId = authViewModel.getCurrentUserId() ?: "",
+                                    senderName = authViewModel.getCurrentUserEmail() ?: "",
+                                    senderPhotoUrl = ""
+                                )
+                                messageText = ""
+                                replyToMessage = null
+                            }
+                        },
+                        onAttachClick = { showImagePicker = true },
+                        onCameraClick = { showImagePicker = true },
+                        onVoiceClick = { showVoiceRecorder = true },
+                        isSending = uiState.isSendingMessage
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun EnhancedChatTopBar(
+    userName: String,
+    userPhoto: String?,
+    isOnline: Boolean,
+    isTyping: Boolean,
+    onNavigateBack: () -> Unit,
+    onVideoCall: () -> Unit,
+    onVoiceCall: () -> Unit
+) {
+    TopAppBar(
+        title = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Avatar with online indicator
+                Box {
+                    if (userPhoto != null) {
+                        AsyncImage(
+                            model = userPhoto,
+                            contentDescription = "Profile",
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.3f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = userName.firstOrNull()?.toString()?.uppercase() ?: "U",
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+
+                    // Online indicator
+                    OnlineStatusIndicator(
+                        isOnline = isOnline,
+                        modifier = Modifier.align(Alignment.BottomEnd),
+                        size = 12.dp
+                    )
+                }
+
+                Column {
+                    Text(
+                        text = userName,
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    // Status text with animation
+                    AnimatedContent(
+                        targetState = when {
+                            isTyping -> "typing..."
+                            isOnline -> "online"
+                            else -> "offline"
+                        },
+                        transitionSpec = {
+                            fadeIn() togetherWith fadeOut()
+                        },
+                        label = "status_text"
+                    ) { status ->
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            if (isTyping) {
+                                CompactTypingIndicator()
+                            }
+                            Text(
+                                text = status,
+                                color = Color.White.copy(alpha = 0.9f),
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        navigationIcon = {
+            IconButton(onClick = onNavigateBack) {
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "Back",
+                    tint = Color.White
+                )
+            }
+        },
+        actions = {
+            IconButton(onClick = onVideoCall) {
+                Icon(
+                    imageVector = Icons.Default.VideoCall,
+                    contentDescription = "Video Call",
+                    tint = Color.White
+                )
+            }
+            IconButton(onClick = onVoiceCall) {
+                Icon(
+                    imageVector = Icons.Default.Call,
+                    contentDescription = "Voice Call",
+                    tint = Color.White
+                )
+            }
+            IconButton(onClick = { /* More options */ }) {
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = "More",
+                    tint = Color.White
+                )
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.Transparent
+        )
+    )
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun EnhancedMessageBubble(
+    message: Message,
+    isFromMe: Boolean,
+    onLongPress: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = if (isFromMe) Arrangement.End else Arrangement.Start
+    ) {
+        if (!isFromMe) {
+            // Sender avatar
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(Color.Gray.copy(alpha = 0.3f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = message.senderName.firstOrNull()?.toString()?.uppercase() ?: "U",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF25D366)
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+
+        Column(
+            modifier = Modifier.widthIn(max = 280.dp),
+            horizontalAlignment = if (isFromMe) Alignment.End else Alignment.Start
+        ) {
+            // Message bubble
+            Box(
+                modifier = Modifier
+                    .clip(
+                        RoundedCornerShape(
+                            topStart = if (isFromMe) 20.dp else 4.dp,
+                            topEnd = if (isFromMe) 4.dp else 20.dp,
+                            bottomStart = 20.dp,
+                            bottomEnd = 20.dp
+                        )
+                    )
+                    .background(
+                        if (isFromMe) Color(0xFF25D366)
+                        else Color.Gray.copy(alpha = 0.2f)
+                    )
+                    .combinedClickable(
+                        onClick = {},
+                        onLongClick = onLongPress
+                    )
+                    .padding(12.dp)
+            ) {
+                when (message.type) {
+                    MessageType.TEXT -> {
+                        Text(
+                            text = message.text,
+                            color = if (isFromMe) Color.White else Color.Black,
+                            fontSize = 16.sp
+                        )
+                    }
+                    MessageType.IMAGE -> {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            AsyncImage(
+                                model = message.imageUrl,
+                                contentDescription = "Image",
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(200.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                            )
+                            if (message.text.isNotEmpty()) {
+                                Text(
+                                    text = message.text,
+                                    color = if (isFromMe) Color.White else Color.Black,
+                                    fontSize = 16.sp
+                                )
+                            }
+                        }
+                    }
+                    MessageType.AUDIO -> {
+                        CompactVoiceMessage(
+                            duration = 30, // Get from message
+                            isFromMe = isFromMe
+                        )
+                    }
+                    else -> {
+                        Text(
+                            text = message.text,
+                            color = if (isFromMe) Color.White else Color.Black,
+                            fontSize = 16.sp
+                        )
+                    }
+                }
+            }
+
+            // Message info (time and status)
+            Row(
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = formatMessageTime(message.timestamp),
+                    fontSize = 10.sp,
+                    color = Color.Gray
+                )
+
+                if (isFromMe) {
+                    AnimatedMessageStatus(status = message.status)
+                }
+            }
+        }
+
+        if (isFromMe) {
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+    }
+}
+
+@Composable
+private fun AnimatedMessageStatus(status: MessageStatus) {
+    AnimatedContent(
+        targetState = status,
+        transitionSpec = {
+            fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut()
+        },
+        label = "message_status"
+    ) { targetStatus ->
+        when (targetStatus) {
+            MessageStatus.PENDING -> {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(12.dp),
+                    strokeWidth = 1.dp,
+                    color = Color.Gray
+                )
+            }
+            MessageStatus.SENT -> {
+                Icon(
+                    imageVector = Icons.Default.Done,
+                    contentDescription = "Sent",
+                    tint = Color.Gray,
+                    modifier = Modifier.size(12.dp)
+                )
+            }
+            MessageStatus.DELIVERED -> {
+                Icon(
+                    imageVector = Icons.Default.DoneAll,
+                    contentDescription = "Delivered",
+                    tint = Color.Gray,
+                    modifier = Modifier.size(12.dp)
+                )
+            }
+            MessageStatus.READ -> {
+                Icon(
+                    imageVector = Icons.Default.DoneAll,
+                    contentDescription = "Read",
+                    tint = Color(0xFF34B7F1),
+                    modifier = Modifier.size(12.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EnhancedReplyPreview(
+    message: Message,
+    onCancel: () -> Unit
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = Color(0xFFF5F5F5),
+        shadowElevation = 4.dp
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(40.dp)
+                    .background(Color(0xFF25D366))
+            )
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = message.senderName,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF25D366)
+                )
+                Text(
+                    text = message.text,
+                    fontSize = 14.sp,
+                    color = Color.Gray,
+                    maxLines = 1
+                )
+            }
+
+            IconButton(onClick = onCancel) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = "Cancel",
+                    tint = Color.Gray
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EnhancedMessageInput(
+    messageText: String,
+    onMessageChange: (String) -> Unit,
+    onSendMessage: () -> Unit,
+    onAttachClick: () -> Unit,
+    onCameraClick: () -> Unit,
+    onVoiceClick: () -> Unit,
+    isSending: Boolean
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shadowElevation = 8.dp,
+        color = Color.White
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            // Emoji/Attach button
+            IconButton(
+                onClick = onAttachClick,
+                modifier = Modifier.size(40.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.AttachFile,
+                    contentDescription = "Attach",
+                    tint = Color(0xFF25D366)
+                )
+            }
+
+            // Message input
+            OutlinedTextField(
+                value = messageText,
+                onValueChange = onMessageChange,
+                placeholder = { Text("Message") },
+                modifier = Modifier.weight(1f),
+                shape = RoundedCornerShape(25.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Color(0xFF25D366),
+                    unfocusedBorderColor = Color.LightGray
+                ),
+                maxLines = 4,
+                trailingIcon = {
+                    if (messageText.isEmpty()) {
+                        IconButton(onClick = onCameraClick) {
+                            Icon(
+                                imageVector = Icons.Default.CameraAlt,
+                                contentDescription = "Camera",
+                                tint = Color(0xFF25D366)
+                            )
+                        }
+                    }
+                }
+            )
+
+            // Send/Voice button
+            if (messageText.isNotBlank()) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF25D366)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (isSending) {
+                        PulseAnimation {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(24.dp),
+                                color = Color.White,
+                                strokeWidth = 2.dp
+                            )
+                        }
+                    } else {
+                        IconButton(onClick = onSendMessage) {
+                            Icon(
+                                imageVector = Icons.Default.Send,
+                                contentDescription = "Send",
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                }
+            } else {
+                IconButton(
+                    onClick = onVoiceClick,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .background(Color(0xFF25D366), CircleShape)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Mic,
+                        contentDescription = "Voice",
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun formatMessageTime(timestamp: Long): String {
+    val now = System.currentTimeMillis()
+    val diff = now - timestamp
+
+    return when {
+        diff < 60000 -> "now"
+        diff < 3600000 -> "${diff / 60000}m"
+        diff < 86400000 -> "${diff / 3600000}h"
+        else -> {
+            val date = java.util.Date(timestamp)
+            java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(date)
+        }
+    }
+}

@@ -1,0 +1,495 @@
+@file:OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
+
+package com.chatway.ui.screens
+
+import androidx.compose.animation.*
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
+import com.chatway.domain.model.Conversation
+import com.chatway.domain.model.MessageType
+import com.chatway.ui.components.*
+import com.chatway.ui.theme.*
+import com.chatway.ui.viewmodel.ChatsViewModel
+
+/**
+ * Enhanced HomeScreen with animations and improved UX
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EnhancedHomeScreen(
+    onNavigateToChat: (String) -> Unit,
+    onNavigateToProfile: () -> Unit,
+    onNavigateToUsers: () -> Unit,
+    onNavigateToSettings: () -> Unit,
+    viewModel: HomeViewModel = hiltViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    val conversations by viewModel.conversations.collectAsState()
+    val searchQuery by viewModel.searchQuery.collectAsState()
+    var isSearchExpanded by remember { mutableStateOf(false) }
+    var showFAB by remember { mutableStateOf(true) }
+
+    Surface(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFF25D366),
+                            Color(0xFF128C7E)
+                        )
+                    )
+                )
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                // Top Bar with search
+                AnimatedTopBar(
+                    isSearchExpanded = isSearchExpanded,
+                    searchQuery = searchQuery,
+                    onSearchExpandChange = { isSearchExpanded = it },
+                    onSearchQueryChange = { viewModel.searchUsers(it) },
+                    onProfileClick = onNavigateToProfile,
+                    onSettingsClick = onNavigateToSettings
+                )
+
+                // Content
+                Card(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 16.dp),
+                    shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                ) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        when {
+                            uiState.isLoading -> {
+                                ChatListSkeleton(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(16.dp)
+                                )
+                            }
+                            conversations.isEmpty() -> {
+                                EnhancedEmptyState(onNavigateToUsers = onNavigateToUsers)
+                            }
+                            else -> {
+                                LazyColumn(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentPadding = PaddingValues(vertical = 8.dp)
+                                ) {
+                                    items(
+                                        items = conversations,
+                                        key = { it.id }
+                                    ) { conversation ->
+                                        EnhancedConversationItem(
+                                            conversation = conversation,
+                                            onClick = { onNavigateToChat(conversation.id) },
+                                            modifier = Modifier.animateItemPlacement()
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        // Floating Action Button
+                        if (showFAB && !isSearchExpanded) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .padding(16.dp)
+                            ) {
+                                PulsingFAB(
+                                    onClick = onNavigateToUsers,
+                                    icon = Icons.Default.Edit,
+                                    containerColor = Color(0xFF25D366),
+                                    contentColor = Color.White
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AnimatedTopBar(
+    isSearchExpanded: Boolean,
+    searchQuery: String,
+    onSearchExpandChange: (Boolean) -> Unit,
+    onSearchQueryChange: (String) -> Unit,
+    onProfileClick: () -> Unit,
+    onSettingsClick: () -> Unit
+) {
+    TopAppBar(
+        title = {
+            AnimatedContent(
+                targetState = isSearchExpanded,
+                transitionSpec = {
+                    fadeIn() + slideInHorizontally() togetherWith
+                            fadeOut() + slideOutHorizontally()
+                },
+                label = "topbar_content"
+            ) { expanded ->
+                if (expanded) {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = onSearchQueryChange,
+                        placeholder = { Text("Search conversations...") },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = "Search",
+                                tint = Color.White
+                            )
+                        },
+                        trailingIcon = {
+                            IconButton(onClick = {
+                                onSearchExpandChange(false)
+                                onSearchQueryChange("")
+                            }) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Close",
+                                    tint = Color.White
+                                )
+                            }
+                        },
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Color.White.copy(alpha = 0.5f),
+                            unfocusedBorderColor = Color.White.copy(alpha = 0.3f),
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                } else {
+                    Text(
+                        text = "ChatWay",
+                        color = Color.White,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        },
+        actions = {
+            if (!isSearchExpanded) {
+                IconButton(onClick = { onSearchExpandChange(true) }) {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search",
+                        tint = Color.White
+                    )
+                }
+                IconButton(onClick = onSettingsClick) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = "Settings",
+                        tint = Color.White
+                    )
+                }
+                IconButton(onClick = onProfileClick) {
+                    Icon(
+                        imageVector = Icons.Default.AccountCircle,
+                        contentDescription = "Profile",
+                        tint = Color.White
+                    )
+                }
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.Transparent
+        )
+    )
+}
+
+@Composable
+private fun EnhancedConversationItem(
+    conversation: Conversation,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Avatar with online indicator
+        Box {
+            if (conversation.isGroup) {
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(CircleShape)
+                        .background(Color.Gray.copy(alpha = 0.2f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Group,
+                        contentDescription = "Group",
+                        tint = Color(0xFF25D366),
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+            } else {
+                val photoUrl = conversation.participantPhotos.firstOrNull()
+                if (photoUrl != null && photoUrl.isNotEmpty()) {
+                    AsyncImage(
+                        model = photoUrl,
+                        contentDescription = "Avatar",
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF25D366).copy(alpha = 0.1f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = conversation.getOtherUserName("").firstOrNull()?.toString()?.uppercase() ?: "U",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF25D366)
+                        )
+                    }
+                }
+            }
+
+            // Online indicator for 1-on-1 chats
+            if (!conversation.isGroup) {
+                OnlineStatusIndicator(
+                    isOnline = false, // Get from user status
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                    size = 14.dp
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.width(12.dp))
+
+        // Content
+        Column(modifier = Modifier.weight(1f)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (conversation.isGroup) {
+                        conversation.groupName.ifEmpty { "Group Chat" }
+                    } else {
+                        conversation.getOtherUserName("")
+                    },
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+
+                Text(
+                    text = conversation.getFormattedTime(),
+                    fontSize = 12.sp,
+                    color = if (conversation.unreadCount > 0) Color(0xFF25D366)
+                    else Color.Gray
+                )
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    // Message type icon
+                    when (conversation.lastMessageType) {
+                        MessageType.IMAGE -> {
+                            Icon(
+                                imageVector = Icons.Default.Image,
+                                contentDescription = "Image",
+                                tint = Color.Gray,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        MessageType.AUDIO -> {
+                            Icon(
+                                imageVector = Icons.Default.Mic,
+                                contentDescription = "Audio",
+                                tint = Color.Gray,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        MessageType.AUDIO -> {
+                            Icon(
+                                imageVector = Icons.Default.Mic,
+                                contentDescription = "Audio",
+                                tint = Color.Gray,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        MessageType.DOCUMENT -> {
+                            Icon(
+                                imageVector = Icons.Default.Description,
+                                contentDescription = "Document",
+                                tint = Color.Gray,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        MessageType.VIDEO -> {
+                            Icon(
+                                imageVector = Icons.Default.Videocam,
+                                contentDescription = "Video",
+                                tint = Color.Gray,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        else -> {}
+                    }
+
+                    // Status indicator for sent messages
+                    if (conversation.isLastMessageFromMe("")) {
+                        Icon(
+                            imageVector = Icons.Default.DoneAll,
+                            contentDescription = "Sent",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+
+                    Text(
+                        text = conversation.lastMessage,
+                        fontSize = 14.sp,
+                        color = Color.Gray,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                // Unread count badge with animation
+                AnimatedVisibility(
+                    visible = conversation.unreadCount > 0,
+                    enter = scaleIn() + fadeIn(),
+                    exit = scaleOut() + fadeOut()
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(24.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF25D366)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = if (conversation.unreadCount > 99) "99+" else conversation.unreadCount.toString(),
+                            color = Color.White,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EnhancedEmptyState(
+    onNavigateToUsers: () -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        // Animated icon
+        BounceAnimation {
+            Icon(
+                imageVector = Icons.Default.Chat,
+                contentDescription = "No conversations",
+                modifier = Modifier.size(80.dp),
+                tint = Color.Gray.copy(alpha = 0.5f)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "No conversations yet",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Medium,
+            color = Color.Gray
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = "Start chatting with your friends",
+            fontSize = 14.sp,
+            color = Color.Gray.copy(alpha = 0.7f)
+        )
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        Button(
+            onClick = onNavigateToUsers,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF25D366),
+                contentColor = Color.White
+            ),
+            shape = RoundedCornerShape(25.dp),
+            modifier = Modifier
+                .padding(horizontal = 32.dp)
+                .height(50.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.PersonAdd,
+                contentDescription = "Add",
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "Start New Chat",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium
+            )
+        }
+    }
+}

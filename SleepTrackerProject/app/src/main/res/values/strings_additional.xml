@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Additional missing strings -->
+    
+    <!-- User Preferences -->
+    <string name="notifications">Notifications</string>
+    <string name="auto_tracking">Suivi automatique</string>
+    <string name="dark_mode">Mode sombre</string>
+    <string name="language">Langue</string>
+    <string name="timezone">Fuseau horaire</string>
+    <string name="edit_profile">Modifier le profil</string>
+    
+    <!-- Language options -->
+    <string name="language_french">Français</string>
+    <string name="language_english">Anglais</string>
+    <string name="language_arabic">Arabe</string>
+    <string name="select_language">Choisir la langue</string>
+    
+    <!-- Data Management -->
+    <string name="data_management">Gestion des données</string>
+    <string name="export_data">Exporter les données</string>
+    <string name="clear_data">Effacer toutes les données</string>
+    <string name="export_success">Export réussi</string>
+    <string name="export_error">Erreur lors de l\'export</string>
+    <string name="clear_all_data">Effacer toutes les données</string>
+    <string name="confirm_clear_data">Êtes-vous sûr de vouloir effacer toutes vos données de sommeil ? Cette action est irréversible.</string>
+    <string name="clear">Effacer</string>
+    <string name="exporting_data">Export des données…</string>
+    
+    <!-- Tips Categories -->
+    <string name="category_environment">Environnement</string>
+    <string name="category_bedtime">Routine du coucher</string>
+    <string name="category_health">Santé</string>
+    <string name="category_lifestyle">Style de vie</string>
+    
+    <!-- Tip Difficulty -->
+    <string name="difficulty_easy">Facile</string>
+    <string name="difficulty_medium">Moyen</string>
+    <string name="difficulty_hard">Difficile</string>
+    <string name="difficulty_easy_desc">À implémenter immédiatement</string>
+    <string name="difficulty_medium_desc">Peut demander quelques ajustements</string>
+    <string name="difficulty_hard_desc">Peut demander des changements importants</string>
+    
+    <!-- Status -->
+    <string name="status_active">Actif</string>
+    <string name="status_completed">Terminé</string>
+    <string name="status_expired">Expiré</string>
+    <string name="status_inactive">Inactif</string>
+    
+    <!-- Goal Types -->
+    <string name="goal_duration">Durée de sommeil</string>
+    <string name="goal_quality">Qualité du sommeil</string>
+    <string name="unit_hours">heures</string>
+    <string name="unit_percent">%</string>
+    
+    <!-- Progress Descriptions -->
+    <string name="goal_achieved">Objectif atteint !</string>
+    <string name="goal_almost_achieved">Presque atteint</string>
+    <string name="goal_half_way">À mi-parcours</string>
+    <string name="goal_started">Commencé</string>
+    <string name="goal_just_started">Récemment commencé</string>
+    
+    <!-- Quick Goals -->
+    <string name="quick_8_hours">Objectif 8h</string>
+    <string name="quick_quality_improvement">Améliorer la qualité</string>
+    
+    <!-- Sleep Quality -->
+    <string name="quality_excellent">Excellent</string>
+    <string name="quality_good">Bon</string>
+    <string name="quality_average">Moyen</string>
+    <string name="quality_poor">Pauvre</string>
+    
+    <!-- Formatted Strings -->
+    <string name="sleep_duration_format">Vous avez dormi : %1$s</string>
+    <string name="sleep_quality_format">Qualité : %1$s</string>
+    <string name="weekly_progress_format">%1$s%% de l\'objectif atteint cette semaine</string>
+    
+    <!-- Insights -->
+    <string name="insights_title">Insights personnalisés</string>
+    <string name="no_insights">Aucun insight disponible</string>
+    <string name="view_more_insights">Voir plus d\'insights</string>
+    
+    <!-- Search and Filter -->
+    <string name="search_tips">Rechercher des conseils</string>
+    <string name="search_hint">Rechercher des conseils…</string>
+    <string name="no_tips_found">Aucun conseil trouvé</string>
+    <string name="try_different_search">Essayez une recherche différente</string>
+    <string name="featured_tips">Conseils en vedette</string>
+    <string name="categories">Catégories</string>
+    <string name="favorites">Favoris</string>
+    <string name="difficulty">Difficulté</string>
+    
+    <!-- Sharing -->
+    <string name="share_tip">Partager ce conseil</string>
+    <string name="share_from_app">Partagé depuis Sleep Tracker</string>
+    <string name="cannot_open_link">Impossible d\'ouvrir le lien</string>
+    <string name="ok">OK</string>
+    
+    <!-- Account -->
+    <string name="user_info">Informations utilisateur</string>
+    <string name="edit_name">Modifier le nom</string>
+    <string name="edit_email">Modifier l\'email</string>
+    <string name="logout">Déconnexion</string>
+    <string name="confirm_logout">Êtes-vous sûr de vouloir vous déconnecter ?</string>
+    <string name="logout_success">Déconnexion réussie</string>
+    
+    <!-- Notifications -->
+    <string name="bedtime_reminder_title">Il est l\'heure de se coucher</string>
+    <string name="bedtime_reminder_body">Il est temps de se préparer pour une bonne nuit de sommeil</string>
+    <string name="wakeup_reminder_title">Réveil recommandé</string>
+    <string name="wakeup_reminder_body">Il est temps de se réveiller pour une journée productive</string>
+    <string name="presleep_reminder_title">Préparez-vous au coucher</string>
+    <string name="presleep_reminder_body">30 minutes avant le coucher, éteignez les écrans et préparez-vous</string>
+    <string name="inactivity_reminder_title">Suivi du sommeil</string>
+    <string name="inactivity_reminder_body">N\'oubliez pas d\'enregistrer votre session de sommeil d\'aujourd\'hui</string>
+    
+    <!-- Settings -->
+    <string name="reminder_settings">Paramètres des rappels</string>
+    <string name="bedtime">Heure de coucher</string>
+    <string name="wakeup_time">Heure de réveil</string>
+    <string name="enable_notifications">Activer les notifications</string>
+    <string name="notification_permission_required">Permission de notification requise</string>
+    
+    <!-- Data and Statistics -->
+    <string name="statistics">Statistiques</string>
+    <string name="average_duration">Durée moyenne</string>
+    <string name="best_night">Meilleure nuit</string>
+    <string name="worst_night">Pire nuit</string>
+    <string name="weekly_average">Moyenne hebdomadaire</string>
+    <string name="monthly_average">Moyenne mensuelle</string>
+    <string name="total_sleep_time">Temps de sommeil total</string>
+    
+    <!-- Charts -->
+    <string name="chart_weekly_title">Durée de sommeil - Semaine</string>
+    <string name="chart_quality_title">Évolution de la qualité</string>
+    <string name="chart_distribution_title">Répartition des qualités</string>
+    <string name="hours_slept">Heures de sommeil</string>
+    <string name="sleep_score">Score de sommeil</string>
+    
+    <!-- Validation Messages -->
+    <string name="error_email_required">L\'email est requis</string>
+    <string name="error_invalid_email">Format d\'email invalide</string>
+    <string name="error_password_required">Le mot de passe est requis</string>
+    <string name="error_password_too_short">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="error_confirm_password_required">La confirmation du mot de passe est requise</string>
+    <string name="error_passwords_dont_match">Les mots de passe ne correspondent pas</string>
+    <string name="error_name_required">Le nom est requis</string>
+    <string name="error_name_too_short">Le nom est trop court</string>
+    <string name="error_must_be_18">Vous devez avoir au moins 18 ans</string>
+    <string name="error_future_date">La date ne peut pas être dans le futur</string>
+    
+    <!-- Success Messages -->
+    <string name="registration_success">Inscription réussie !</string>
+    <string name="login_success">Connexion réussie !</string>
+    <string name="profile_updated">Profil mis à jour</string>
+    <string name="goal_saved">Objectif enregistré</string>
+    <string name="goal_deleted">Objectif supprimé</string>
+    <string name="settings_saved">Paramètres sauvegardés</string>
+    
+    <!-- Loading States -->
+    <string name="loading">Chargement…</string>
+    <string name="logging_in">Connexion…</string>
+    <string name="creating_account">Création du compte…</string>
+    <string name="sending_email">Envoi de l\'email…</string>
+    <string name="saving">Enregistrement…</string>
+    <string name="updating">Mise à jour…</string>
+    
+    <!-- Empty States -->
+    <string name="no_sleep_data">Aucune donnée de sommeil</string>
+    <string name="no_goals_set">Aucun objectif défini</string>
+    <string name="set_first_goal">Définissez votre premier objectif</string>
+    <string name="no_tips_available">Aucun conseil disponible</string>
+    <string name="refresh_tips">Actualiser les conseils</string>
+    
+    <!-- Time and Date -->
+    <string name="today">Aujourd\'hui</string>
+    <string name="yesterday">Hier</string>
+    <string name="this_week">Cette semaine</string>
+    <string name="this_month">Ce mois</string>
+    <string name="date_format">dd/MM/yyyy</string>
+    <string name="time_format">HH:mm</string>
+    <string name="datetime_format">dd/MM/yyyy HH:mm</string>
+    
+    <!-- App Information -->
+    <string name="app_version">Version de l\'app</string>
+    <string name="app_version_value">1.0.0</string>
+    <string name="about_app">À propos de l\'app</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="terms_of_service">Conditions d\'utilisation</string>
+    <string name="contact_support">Contacter le support</string>
+    <string name="rate_app">Noter l\'app</string>
+    <string name="share_app">Partager l\'app</string>
+    
+    <!-- Colors -->
+    <string name="color_primary_blue">Bleu principal</string>
+    <string name="color_quality_excellent">Vert excellent</string>
+    <string name="color_quality_good">Bleu bon</string>
+    <string name="color_quality_average">Orange moyen</string>
+    <string name="color_quality_poor">Rouge pauvre</string>
+</resources>
